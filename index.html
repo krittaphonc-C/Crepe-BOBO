@@ -239,10 +239,6 @@
             document.getElementById('opt-fillings').innerHTML = FILLINGS.map(function (it, i) {
                 return chipHTML('fillings', i, it, state.fillings.indexOf(i) !== -1);
             }).join('');
-            document.getElementById('opt-toppings').innerHTML = TOPPINGS.map(function (it, i) {
-                return chipHTML('toppings', i, it, state.toppings.indexOf(i) !== -1);
-            }).join('');
-
             const none = { name: 'ไม่ใส่ซอส', price: 0, emoji: '🚫' };
             let html = '<button type="button" data-group="sauce" data-index="-1" aria-pressed="' + (state.sauce === null) + '" class="' + CHIP_BASE + (state.sauce === null ? CHIP_ON : CHIP_OFF) + '">' +
                 '<span class="text-2xl" aria-hidden="true">' + none.emoji + '</span><span>' + none.name + '</span><span class="text-xs">&nbsp;</span></button>';
@@ -266,14 +262,15 @@
 
             function rows(items, tag) {
                 items.forEach(function (it) {
-                    total += it.price;
+                    const charge = tag === 'ไส้และท็อปปิ้ง' && items.indexOf(it) === 0 ? 0 : (tag === 'ซอส' ? 0 : it.price);
+                    total += charge;
                     html += '<li class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-cream-light border border-cream-dark">' +
                         '<span class="font-semibold">' + esc(it.emoji) + ' ' + esc(it.name) + ' <span class="ml-1 text-xs font-medium text-earth-caramel">' + tag + '</span></span>' +
                         '<span class="shrink-0 text-xs font-semibold text-earth-brown">' + (tag === 'ซอส' ? 'ยังไม่คิดเพิ่ม' : (charge > 0 ? '+' + fmt(charge) + ' ฿' : 'รวมใน 35 ฿')) + '</span></li>';
                 });
             }
             rows(sel.fillings, 'ไส้และท็อปปิ้ง');
-            rows(sel.toppings, 'ท็อปปิ้ง');
+            
             rows(sel.sauce, 'ซอส');
 
             list.innerHTML = html;
@@ -335,8 +332,8 @@
         }
 
         function copyOrder() {
-            if (!state.fillings.length && !state.toppings.length && state.sauce === null) {
-                showHint('เลือกไส้อย่างน้อย 1 อย่างก่อนนะ');
+            if (!state.fillings.length) {
+                showHint('เลือกไส้หรือท็อปปิ้งอย่างน้อย 1 อย่างก่อนนะ');
                 return;
             }
             const text = orderText();
