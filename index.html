@@ -99,26 +99,22 @@
 <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-5">
 <div class="bg-cream rounded-3xl border border-cream-dark p-6 sm:p-10 relative overflow-hidden">
 <div class="absolute -top-16 -right-12 w-56 h-56 rounded-full bg-pastel-yellow/40 blur-2xl pointer-events-none"></div>
-<div class="relative z-10"><span class="inline-flex bg-pastel-soft border border-pastel-gold px-4 py-2 rounded-full text-sm font-bold text-earth-brown">🥞 Build Your Crepe</span><h1 class="mt-4 text-3xl sm:text-5xl font-bold text-earth-dark leading-tight">ออกแบบไส้เครป<br><span class="text-earth-caramel">ในแบบของคุณเอง</span></h1><p class="mt-3 text-earth-brown max-w-2xl leading-relaxed">เลือกไส้ ท็อปปิ้ง และซอสตามใจชอบ แล้วคัดลอกรายการไว้ใช้บอกพนักงานที่ร้านโบโบ้ โซน มข.</p></div>
+<div class="relative z-10"><span class="inline-flex bg-pastel-soft border border-pastel-gold px-4 py-2 rounded-full text-sm font-bold text-earth-brown">🥞 Build Your Crepe</span><h1 class="mt-4 text-3xl sm:text-5xl font-bold text-earth-dark leading-tight">ออกแบบไส้เครป<br><span class="text-earth-caramel">ในแบบของคุณเอง</span></h1><p class="mt-3 text-earth-brown max-w-2xl leading-relaxed">เลือกไส้และท็อปปิ้ง พร้อมซอสตามใจชอบ แล้วคัดลอกรายการไว้ใช้บอกพนักงานที่ร้านโบโบ้ โซน มข.</p></div>
 </div></section>
 <div id="custom-crepe" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 scroll-mt-24">
                 <h2 class="text-2xl sm:text-3xl font-bold text-earth-dark mb-2 flex items-center gap-2">
                     <i class="fa-solid fa-wand-magic-sparkles text-earth-caramel"></i> เลือกส่วนผสมที่ชอบ
                 </h2>
-                <p class="text-earth-brown mb-6">เลือกส่วนผสมแล้วดูสรุปรายการและราคาเบื้องต้น (ยังไม่ยืนยันราคาจากป้ายร้าน)</p>
+                <p class="text-earth-brown mb-6">เครปร้อนราคาเริ่มต้น 35 บาท รวมไส้หรือท็อปปิ้ง 1 อย่างแล้ว · รายการที่เพิ่มคิด 5 หรือ 10 บาทตามป้ายร้าน</p>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-7 space-y-6">
                         <fieldset class="bg-cream-light rounded-3xl border border-cream-dark p-5 sm:p-6 shadow-sm">
-                            <legend class="px-2 text-lg font-bold text-earth-dark">1. เลือกไส้ <span class="text-sm font-medium text-earth-caramel">(เลือกได้สูงสุด 2)</span></legend>
+                            <legend class="px-2 text-lg font-bold text-earth-dark">1. เลือกไส้และท็อปปิ้ง <span class="text-sm font-medium text-earth-caramel">(อย่างแรกอยู่ในราคา 35 บาท · เพิ่มได้อีกสูงสุด 9 อย่าง)</span></legend>
                             <div id="opt-fillings" class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
                         </fieldset>
                         <fieldset class="bg-cream-light rounded-3xl border border-cream-dark p-5 sm:p-6 shadow-sm">
-                            <legend class="px-2 text-lg font-bold text-earth-dark">2. เลือกท็อปปิ้ง <span class="text-sm font-medium text-earth-caramel">(เลือกได้สูงสุด 3)</span></legend>
-                            <div id="opt-toppings" class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
-                        </fieldset>
-                        <fieldset class="bg-cream-light rounded-3xl border border-cream-dark p-5 sm:p-6 shadow-sm">
-                            <legend class="px-2 text-lg font-bold text-earth-dark">3. เลือกซอส <span class="text-sm font-medium text-earth-caramel">(เลือกได้ 1 อย่าง)</span></legend>
+                            <legend class="px-2 text-lg font-bold text-earth-dark">2. เลือกซอส <span class="text-sm font-medium text-earth-caramel">(เลือกได้ 1 อย่าง)</span></legend>
                             <div id="opt-sauces" class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
                         </fieldset>
                     </div>
@@ -134,7 +130,7 @@
                             <div class="mt-5 pt-4 border-t border-cream-dark flex items-end justify-between">
                                 <div>
                                     <span class="block text-xs text-earth-brown">ราคาโดยประมาณ</span>
-                                    <span class="block text-xs text-earth-caramel">ราคาตั้งต้นในเครื่องมือ <span id="cb-base"></span> ฿</span>
+                                    <span class="block text-xs text-earth-caramel">รวมไส้หรือท็อปปิ้งอย่างแรก <span id="cb-base"></span> ฿</span>
                                 </div>
                                 <span class="text-3xl font-bold text-earth-dark">฿<span id="cb-total">0</span></span>
                             </div>
@@ -148,7 +144,7 @@
                                 <button type="button" onclick="resetBuilder()" class="px-5 py-3 rounded-2xl bg-cream-light hover:bg-white text-earth-brown font-semibold text-sm border border-cream-dark transition-all">ล้างค่า</button>
                             </div>
                             <p class="mt-4 text-xs text-earth-brown leading-relaxed">
-                                <i class="fa-solid fa-circle-info mr-1"></i> เว็บไซต์นี้ไม่ได้ส่งออเดอร์ให้ร้าน ราคาจริงขึ้นอยู่กับหน้าร้าน
+                                <i class="fa-solid fa-circle-info mr-1"></i> เว็บไซต์นี้ไม่ได้ส่งออเดอร์ให้ร้าน ราคาซอสยังไม่ยืนยันและไม่ได้บวกเพิ่ม กรุณาตรวจสอบราคาจริงที่หน้าร้าน
                             </p>
                         </div>
                     </aside>
@@ -158,7 +154,7 @@
 </main><footer class="mt-12 bg-earth-dark text-cream-light"><div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-wrap justify-between gap-4"><p>© 2026 Crepe Bobo · เครื่องมือทดลองจัดไส้</p><a class="underline text-pastel-yellow" href="https://bobokkc.wordpress.com/">กลับไปดูเมนูร้านบน WordPress</a></div></footer>
 <script>
         const BASE_PRICE = 35;       // ราคาเครปพื้นฐาน (บาท)
-        const MAX_FILLINGS = 2;
+        const MAX_FILLINGS = 10;
         const MAX_TOPPINGS = 3;
 
         const RECOMMENDED = [
@@ -171,22 +167,35 @@
         ];
 
         const FILLINGS = [
-            { name: 'ช็อกโกแลต', price: 10, emoji: '🍫' },
-            { name: 'สตรอว์เบอร์รี', price: 15, emoji: '🍓' },
-            { name: 'กล้วยหอม', price: 10, emoji: '🍌' },
-            { name: 'ชีส', price: 15, emoji: '🧀' },
-            { name: 'แฮม', price: 15, emoji: '🥓' },
-            { name: 'ไข่', price: 10, emoji: '🍳' },
-            { name: 'ทูน่า', price: 20, emoji: '🐟' },
-            { name: 'คัสตาร์ด', price: 15, emoji: '🍮' }
-        ];
-        const TOPPINGS = [
-            { name: 'วิปครีม', price: 5, emoji: '🍦' },
-            { name: 'ถั่วบด', price: 5, emoji: '🥜' },
+            { name: 'แยมสตรอว์เบอร์รี', price: 5, emoji: '🍓' },
+            { name: 'แยมบลูเบอร์รี', price: 5, emoji: '🫐' },
+            { name: 'กล้วยหอม', price: 5, emoji: '🍌' },
+            { name: 'แยมส้ม', price: 5, emoji: '🍊' },
+            { name: 'กีวี', price: 5, emoji: '🥝' },
+            { name: 'อัลมอนด์', price: 5, emoji: '🥜' },
+            { name: 'เม็ดมะม่วงหิมพานต์', price: 5, emoji: '🥜' },
+            { name: 'ถั่วแดง', price: 5, emoji: '🫘' },
+            { name: 'ลูกเกด', price: 5, emoji: '🍇' },
+            { name: 'ฝอยทอง', price: 5, emoji: '🟡' },
+            { name: 'ฝอยใบเตย', price: 5, emoji: '🌿' },
+            { name: 'โอรีโอ', price: 5, emoji: '🍪' },
+            { name: 'โกโก้ครั้นช์', price: 5, emoji: '🥣' },
+            { name: 'บราวนี่', price: 5, emoji: '🍫' },
+            { name: 'ไวท์ช็อกชิพ', price: 5, emoji: '🤍' },
+            { name: 'ช็อกชิพ', price: 5, emoji: '🍫' },
+            { name: 'เยลลี่', price: 5, emoji: '🍬' },
+            { name: 'เรนโบว์', price: 5, emoji: '🌈' },
             { name: 'คอร์นเฟลก', price: 5, emoji: '🌽' },
-            { name: 'มาร์ชเมลโลว์', price: 5, emoji: '☁️' },
-            { name: 'ช็อกโกแลตชิป', price: 5, emoji: '🍪' }
+            { name: 'เมล็ดข้าวโพด', price: 5, emoji: '🌽' },
+            { name: 'สตรอว์เบอร์รีแช่แข็ง', price: 10, emoji: '🍓' },
+            { name: 'น้ำผึ้ง', price: 5, emoji: '🍯' },
+            { name: 'เนยถังทอง', price: 10, emoji: '🧈' },
+            { name: 'เนยถั่ว', price: 10, emoji: '🥜' },
+            { name: 'นูเทลล่า', price: 10, emoji: '🍫' },
+            { name: 'ไมโล', price: 5, emoji: '🥤' },
+            { name: 'ครีมข้าวโพด', price: 5, emoji: '🌽' }
         ];
+        const TOPPINGS = [];
         const SAUCES = [
             { name: 'ซอสช็อกโกแลต', price: 0, emoji: '🍫' },
             { name: 'ซอสคาราเมล', price: 0, emoji: '🍯' },
@@ -218,7 +227,7 @@
         }
 
         function chipHTML(group, index, item, selected) {
-            const priceText = item.price > 0 ? '+' + fmt(item.price) + ' ฿' : 'ฟรี';
+            const priceText = group === 'fillings' ? (item.price + ' ฿ / ชิ้นเพิ่มเติม') : (item.price > 0 ? '+' + fmt(item.price) + ' ฿' : 'ซอส: โปรดสอบถามร้าน');
             return '<button type="button" data-group="' + group + '" data-index="' + index + '" aria-pressed="' + selected + '" class="' + CHIP_BASE + (selected ? CHIP_ON : CHIP_OFF) + '">' +
                 '<span class="text-2xl" aria-hidden="true">' + esc(item.emoji) + '</span>' +
                 '<span>' + esc(item.name) + '</span>' +
@@ -260,10 +269,10 @@
                     total += it.price;
                     html += '<li class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-cream-light border border-cream-dark">' +
                         '<span class="font-semibold">' + esc(it.emoji) + ' ' + esc(it.name) + ' <span class="ml-1 text-xs font-medium text-earth-caramel">' + tag + '</span></span>' +
-                        '<span class="shrink-0 text-xs font-semibold text-earth-brown">' + (it.price > 0 ? '+' + fmt(it.price) + ' ฿' : 'ฟรี') + '</span></li>';
+                        '<span class="shrink-0 text-xs font-semibold text-earth-brown">' + (tag === 'ซอส' ? 'ยังไม่คิดเพิ่ม' : (charge > 0 ? '+' + fmt(charge) + ' ฿' : 'รวมใน 35 ฿')) + '</span></li>';
                 });
             }
-            rows(sel.fillings, 'ไส้');
+            rows(sel.fillings, 'ไส้และท็อปปิ้ง');
             rows(sel.toppings, 'ท็อปปิ้ง');
             rows(sel.sauce, 'ซอส');
 
@@ -308,7 +317,7 @@
                 'ไส้: ' + (sel.fillings.length ? names(sel.fillings) : 'ไม่ระบุ'),
                 'ท็อปปิ้ง: ' + (sel.toppings.length ? names(sel.toppings) : 'ไม่เอา'),
                 'ซอส: ' + (sel.sauce.length ? names(sel.sauce) : 'ไม่เอา'),
-                'ราคาโดยประมาณ: ' + document.getElementById('cb-total').textContent + ' บาท'
+                'ราคาโดยประมาณ (ยังไม่รวมค่าซอส): ' + document.getElementById('cb-total').textContent + ' บาท'
             ].join('\n');
         }
 
