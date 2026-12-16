@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crepe Bobo (เครปโบโบ้) — Freshly Crafted Crepes & Custom Fillings</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Prompt for clean Thai/English typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            light: '#FAF6EE',
+                            DEFAULT: '#F3EAD8',
+                            dark: '#E6D8BE',
+                        },
+                        pastel: {
+                            yellow: '#FCE38A',
+                            gold: '#F9D976',
+                            soft: '#FFF6D1',
+                        },
+                        earth: {
+                            caramel: '#8C5A32',
+                            brown: '#6B4423',
+                            dark: '#3E2723',
+                            olive: '#7D8471',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF6EE;
+            color: #3E2723;
+            scroll-behavior: smooth;
+        }
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3EAD8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C4A484;
+            border-radius: 9999px;
+        }
+        .page-transition {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Floating chips on the hero */
+        .float-chip { animation: floatY 4s ease-in-out infinite; }
+        .float-chip.d1 { animation-delay: 1.2s; }
+        .float-chip.d2 { animation-delay: 2.4s; }
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        /* Star rating (CSS only): inputs are ordered 5 -> 1 and reversed */
+        .star-rating { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; gap: 0.25rem; }
+        .star-rating label { cursor: pointer; font-size: 1.75rem; line-height: 1; color: #E6D8BE; transition: color .15s, transform .15s; }
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input:checked ~ label { color: #F9D976; }
+        .star-rating label:hover { transform: scale(1.12); }
+        .star-rating input:focus-visible + label { outline: 2px solid #8C5A32; outline-offset: 2px; border-radius: 4px; }
+        @media (prefers-reduced-motion: reduce) {
+            body { scroll-behavior: auto; }
+            .page-transition, .float-chip { animation: none; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-pastel-yellow selection:text-earth-dark">
+
+    <!-- Top Notice Banner (Clarifying no online ordering) -->
+    <div class="bg-earth-brown text-cream-light text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <span class="inline-flex items-center gap-2">
+            <i class="fa-solid fa-store text-pastel-yellow"></i>
+            <span>เว็บไซต์นี้สำหรับดูเมนู ข่าวสาร และวางแผนไส้เครปล่วงหน้า (ยังไม่รับสั่งซื้อออนไลน์ — แวะมาสั่งความอร่อยได้ที่หน้าร้านเครปโบโบ้ โซน มข.)</span>
+        </span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-cream-light/95 backdrop-blur-md border-b border-cream-dark shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <button onclick="switchPage('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="w-12 h-12 rounded-2xl bg-pastel-yellow border-2 border-earth-caramel flex items-center justify-center shadow-sm group-hover:rotate-6 transition-transform">
+                        <!-- Custom Crepe SVG Icon -->
+                        <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 18L32 56L52 18C44 12 20 12 12 18Z" fill="#F9D976" stroke="#6B4423" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M17 17C24 22 40 22 47 17" stroke="#8C5A32" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="28" cy="15" r="4" fill="#E57373"/>
+                            <circle cx="37" cy="16" r="3.5" fill="#FFFDF7"/>
+                            <path d="M23 30L39 36M26 40L36 44" stroke="#8C5A32" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-xl sm:text-2xl font-bold tracking-tight text-earth-dark leading-none">Crepe Bobo</span>
+                        <span class="block text-xs sm:text-sm font-medium text-earth-caramel mt-1">เครปโบโบ้ • แป้งกรอบหอม ไส้แน่น</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-2 bg-cream p-1.5 rounded-2xl border border-cream-dark">
+                    <button onclick="switchPage('home')" id="nav-home" class="nav-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-pastel-yellow text-earth-dark shadow-sm">
+                        <i class="fa-solid fa-house mr-1.5"></i> Home หน้าหลัก
+                    </button>
+                    <button onclick="switchPage('menu')" id="nav-menu" class="nav-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-earth-brown hover:bg-cream-light">
+                        <i class="fa-solid fa-utensils mr-1.5"></i> Recommended Menu & Custom
+                    </button>
+                    <button onclick="switchPage('feedback')" id="nav-feedback" class="nav-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-earth-brown hover:bg-cream-light">
+                        <i class="fa-solid fa-comments mr-1.5"></i> Feedback & สูตรแนะนำ
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-3 rounded-xl bg-cream border border-cream-dark text-earth-dark hover:bg-pastel-yellow transition-colors" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-light border-b border-cream-dark px-4 pt-2 pb-4 space-y-2">
+            <button onclick="switchPage('home'); toggleMobileMenu()" id="mob-nav-home" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-pastel-yellow text-earth-dark">
+                <i class="fa-solid fa-house mr-2"></i> Home หน้าหลัก
+            </button>
+            <button onclick="switchPage('menu'); toggleMobileMenu()" id="mob-nav-menu" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-earth-brown hover:bg-cream">
+                <i class="fa-solid fa-utensils mr-2"></i> Recommended Menu & Custom
+            </button>
+            <button onclick="switchPage('feedback'); toggleMobileMenu()" id="mob-nav-feedback" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-earth-brown hover:bg-cream">
+                <i class="fa-solid fa-comments mr-2"></i> Feedback & สูตรแนะนำ
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow">
+
+        <!-- ==================== PAGE 1: HOME PAGE ==================== -->
+        <section id="page-home" class="page-section page-transition">
+            <!-- Hero Section -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16">
+                <div class="bg-cream rounded-3xl border border-cream-dark p-6 sm:p-10 lg:p-12 shadow-sm relative overflow-hidden">
+                    <!-- Decorative pastel circles -->
+                    <div class="absolute -top-16 -right-16 w-64 h-64 bg-pastel-yellow/50 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-earth-caramel/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                        <div class="lg:col-span-7 space-y-5">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pastel-soft border border-pastel-gold text-earth-brown text-xs sm:text-sm font-semibold">
+                                <span>✨ ยินดีต้อนรับสู่ร้านเครปโบโบ้ (โซน มข.)</span>
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-earth-dark leading-tight">
+                                เลือกไส้ไม่ถูกใช่ไหม? <br>
+                                <span class="text-earth-caramel underline decoration-pastel-yellow decoration-4 underline-offset-4">มาลองจับคู่เครปในฝัน</span> ก่อนแวะมาที่ร้าน!
+                            </h1>
+                            <p class="text-earth-brown text-base sm:text-lg leading-relaxed">
+                                ลูกค้าประจำอาจมีเมนูในใจอยู่แล้ว แต่สำหรับลูกค้าใหม่ที่ยืนหน้าร้านแล้วเลือกไม่ถูกจนต้องสั่งไส้เบสิค—เรารวม <strong>เมนูแนะนำสุดฮิต</strong> และ <strong>ระบบทดลองจับคู่ไส้ (Custom Crepe)</strong> มาให้คุณเลือกดูล่วงหน้าแบบสบายๆ
+                            </p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="switchPage('menu')" class="px-6 py-3.5 rounded-2xl bg-pastel-yellow hover:bg-pastel-gold text-earth-dark font-bold text-sm sm:text-base border-2 border-earth-caramel shadow-sm transition-all flex items-center gap-2">
+                                    <span>ดูเมนูแนะนำ & ลองจัดไส้เอง</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                                <button onclick="switchPage('feedback')" class="px-6 py-3.5 rounded-2xl bg-cream-light hover:bg-white text-earth-brown font-semibold text-sm sm:text-base border border-cream-dark transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-heart text-earth-caramel"></i>
+                                    <span>ส่องสูตรโปรดจากลูกค้าคนอื่น</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hero visual (ส่วนที่เขียนเพิ่ม) -->
+                        <div class="lg:col-span-5">
+                            <div class="relative mx-auto w-full max-w-xs sm:max-w-sm aspect-square">
+                                <div class="absolute inset-4 rounded-[2.5rem] bg-pastel-yellow border-4 border-earth-caramel shadow-lg rotate-3"></div>
+                                <div class="absolute inset-4 rounded-[2.5rem] bg-cream-light border-4 border-earth-brown shadow-md -rotate-2 overflow-hidden flex items-center justify-center">
+                                    <svg class="w-3/5 h-3/5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crepe Bobo">
+                                        <path d="M12 18L32 56L52 18C44 12 20 12 12 18Z" fill="#F9D976" stroke="#6B4423" stroke-width="3" stroke-linejoin="round"/>
+                                        <path d="M17 17C24 22 40 22 47 17" stroke="#8C5A32" stroke-width="2.5" stroke-linecap="round"/>
+                                        <circle cx="28" cy="15" r="4" fill="#E57373"/>
+                                        <circle cx="37" cy="16" r="3.5" fill="#FFFDF7"/>
+                                        <path d="M23 30L39 36M26 40L36 44" stroke="#8C5A32" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                                    </svg>
+                                </div>
+                                <span class="float-chip absolute top-0 left-0 px-3.5 py-2 rounded-2xl bg-white border border-cream-dark shadow-md text-sm font-semibold text-earth-dark">🍓 สตรอว์เบอร์รี</span>
+                                <span class="float-chip d1 absolute top-1/2 -right-1 sm:-right-4 px-3.5 py-2 rounded-2xl bg-white border border-cream-dark shadow-md text-sm font-semibold text-earth-dark">🍫 ช็อกโกแลต</span>
+                                <span class="float-chip d2 absolute bottom-2 left-3 px-3.5 py-2 rounded-2xl bg-white border border-cream-dark shadow-md text-sm font-semibold text-earth-dark">🧀 ชีสยืดๆ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How it works -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-earth-dark">วางแผนเครปของคุณ ใน 3 ขั้นตอน</h2>
+                    <p class="mt-2 text-earth-brown">ลองเล่นที่บ้านก่อน พอถึงหน้าร้านก็สั่งได้ทันทีไม่ต้องลังเล</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-cream-light rounded-3xl border border-cream-dark p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-full bg-pastel-yellow border-2 border-earth-caramel flex items-center justify-center font-bold text-earth-dark">1</span>
+                            <i class="fa-solid fa-utensils text-xl text-earth-caramel"></i>
+                        </div>
+                        <h3 class="mt-4 text-lg font-bold text-earth-dark">ดูเมนูแนะนำ</h3>
+                        <p class="mt-1.5 text-sm sm:text-base text-earth-brown leading-relaxed">รวมเมนูสุดฮิตของร้านให้เลือกดู ทั้งสายหวานและสายคาว</p>
+                    </div>
+                    <div class="bg-cream-light rounded-3xl border border-cream-dark p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-full bg-pastel-yellow border-2 border-earth-caramel flex items-center justify-center font-bold text-earth-dark">2</span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-xl text-earth-caramel"></i>
+                        </div>
+                        <h3 class="mt-4 text-lg font-bold text-earth-dark">จับคู่ไส้ในฝัน</h3>
+                        <p class="mt-1.5 text-sm sm:text-base text-earth-brown leading-relaxed">เลือกไส้ ท็อปปิ้ง และซอส แล้วดูราคาประมาณการได้ทันที</p>
+                    </div>
+                    <div class="bg-cream-light rounded-3xl border border-cream-dark p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-full bg-pastel-yellow border-2 border-earth-caramel flex items-center justify-center font-bold text-earth-dark">3</span>
+                            <i class="fa-solid fa-store text-xl text-earth-caramel"></i>
+                        </div>
+                        <h3 class="mt-4 text-lg font-bold text-earth-dark">แวะสั่งที่หน้าร้าน</h3>
+                        <p class="mt-1.5 text-sm sm:text-base text-earth-brown leading-relaxed">บอกพนักงานตามที่จัดไว้ได้เลย ไม่ต้องยืนคิดหน้าร้านอีกต่อไป</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Popular menu (เติมจากข้อมูลเมนูใน JavaScript) -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+                <div class="flex flex-wrap items-end justify-between gap-3 mb-8">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-earth-dark">เมนูแนะนำสุดฮิต</h2>
+                        <p class="mt-1 text-earth-brown">ตัวอย่างเมนูที่ลูกค้าชอบสั่ง</p>
+                    </div>
+                    <button onclick="switchPage('menu')" class="text-sm font-semibold text-earth-caramel hover:text-earth-dark transition-colors">
+                        ดูเมนูทั้งหมด <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                <div id="home-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- Visit us + feedback CTA -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-earth-brown text-cream-light rounded-3xl p-6 sm:p-8 shadow-sm">
+                        <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-pastel-yellow"></i> แวะมาหาเราที่ร้าน
+                        </h2>
+                        <p class="mt-4 font-semibold">ร้านเครปโบโบ้ โซน มข.</p>
+                        <p class="mt-1 text-sm sm:text-base text-cream-dark leading-relaxed">
+                            <i class="fa-regular fa-clock mr-1.5"></i>ดูเวลาเปิด-ปิดล่าสุดได้ที่หน้าร้าน
+                        </p>
+                    </div>
+                    <div class="bg-pastel-soft border border-pastel-gold rounded-3xl p-6 sm:p-8 shadow-sm">
+                        <h2 class="text-xl sm:text-2xl font-bold text-earth-dark flex items-center gap-2">
+                            <i class="fa-solid fa-comments text-earth-caramel"></i> บอกเราหน่อย เครปเป็นยังไงบ้าง?
+                        </h2>
+                        <p class="mt-4 text-earth-brown leading-relaxed">ส่ง Feedback หรือแชร์สูตรไส้เครปสุดโปรดของคุณ เพื่อให้ลูกค้าคนอื่นได้ลองบ้าง</p>
+                        <button onclick="switchPage('feedback')" class="mt-5 inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-cream-light hover:bg-white text-earth-brown font-semibold text-sm border border-cream-dark transition-all">
+                            <i class="fa-solid fa-heart text-earth-caramel"></i>
+                            <span>ไปหน้า Feedback</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: MENU PAGE ==================== -->
+        <section id="page-menu" class="page-section page-transition hidden">
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-8">
+                <div class="bg-cream rounded-3xl border border-cream-dark p-6 sm:p-10 shadow-sm relative overflow-hidden">
+                    <div class="absolute -top-12 -right-12 w-52 h-52 bg-pastel-yellow/50 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10 max-w-2xl">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pastel-soft border border-pastel-gold text-earth-brown text-xs sm:text-sm font-semibold">
+                            <i class="fa-solid fa-utensils"></i> Recommended Menu & Custom
+                        </span>
+                        <h1 class="mt-4 text-3xl sm:text-4xl font-bold text-earth-dark leading-tight">เมนูแนะนำ & จัดเครปในแบบของคุณ</h1>
+                        <p class="mt-3 text-earth-brown text-base sm:text-lg leading-relaxed">
+                            เลือกดูเมนูแนะนำ หรือลองจัดไส้เครปเอง ราคาที่แสดงเป็นราคาโดยประมาณ สั่งจริงได้ที่หน้าร้านเท่านั้น
+                        </p>
+                        <div class="mt-5 flex flex-wrap gap-3">
+                            <a href="#recommended" class="px-5 py-3 rounded-2xl bg-pastel-yellow hover:bg-pastel-gold text-earth-dark font-bold text-sm border-2 border-earth-caramel shadow-sm transition-all">เมนูแนะนำ</a>
+                            <a href="#custom-crepe" class="px-5 py-3 rounded-2xl bg-cream-light hover:bg-white text-earth-brown font-semibold text-sm border border-cream-dark transition-all">ลองจัดไส้เอง</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended menu -->
+            <div id="recommended" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 scroll-mt-24">
+                <h2 class="text-2xl sm:text-3xl font-bold text-earth-dark mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-pastel-gold"></i> เมนูแนะนำ
+                </h2>
+                <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- Custom crepe builder -->
+            <div id="custom-crepe" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 scroll-mt-24">
+                <h2 class="text-2xl sm:text-3xl font-bold text-earth-dark mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-earth-caramel"></i> จัดเครปในฝันของคุณ (Custom Crepe)
+                </h2>
+                <p class="text-earth-brown mb-6">เลือกไส้ ท็อปปิ้ง และซอส แล้วดูราคาโดยประมาณ จากนั้นกดคัดลอกข้อความไปบอกพนักงานที่หน้าร้านได้เลย</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 space-y-6">
+                        <fieldset class="bg-cream-light rounded-3xl border border-cream-dark p-5 sm:p-6 shadow-sm">
+                            <legend class="px-2 text-lg font-bold text-earth-dark">1. เลือกไส้ <span class="text-sm font-medium text-earth-caramel">(เลือกได้สูงสุด 2)</span></legend>
+                            <div id="opt-fillings" class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                        </fieldset>
+                        <fieldset class="bg-cream-light rounded-3xl border border-cream-dark p-5 sm:p-6 shadow-sm">
+                            <legend class="px-2 text-lg font-bold text-earth-dark">2. เลือกท็อปปิ้ง <span class="text-sm font-medium text-earth-caramel">(เลือกได้สูงสุด 3)</span></legend>
+                            <div id="opt-toppings" class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                        </fieldset>
+                        <fieldset class="bg-cream-light rounded-3xl border border-cream-dark p-5 sm:p-6 shadow-sm">
+                            <legend class="px-2 text-lg font-bold text-earth-dark">3. เลือกซอส <span class="text-sm font-medium text-earth-caramel">(เลือกได้ 1 อย่าง)</span></legend>
+                            <div id="opt-sauces" class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                        </fieldset>
+                    </div>
+
+                    <aside class="lg:col-span-5">
+                        <div class="lg:sticky lg:top-28 bg-cream rounded-3xl border-2 border-earth-caramel p-5 sm:p-6 shadow-md">
+                            <h3 class="text-lg font-bold text-earth-dark flex items-center gap-2">
+                                <i class="fa-solid fa-receipt text-earth-caramel"></i> เครปของฉัน
+                            </h3>
+                            <p id="cb-empty" class="mt-4 text-sm text-earth-brown leading-relaxed">ยังไม่ได้เลือกอะไร ลองกดเลือกไส้ด้านซ้ายดูสิ</p>
+                            <ul id="cb-summary" class="mt-4 space-y-2 text-sm text-earth-dark" aria-live="polite"></ul>
+
+                            <div class="mt-5 pt-4 border-t border-cream-dark flex items-end justify-between">
+                                <div>
+                                    <span class="block text-xs text-earth-brown">ราคาโดยประมาณ</span>
+                                    <span class="block text-xs text-earth-caramel">รวมเครปพื้นฐาน <span id="cb-base"></span> ฿</span>
+                                </div>
+                                <span class="text-3xl font-bold text-earth-dark">฿<span id="cb-total">0</span></span>
+                            </div>
+
+                            <p id="cb-hint" class="mt-3 min-h-[1.25rem] text-xs font-medium text-earth-caramel" role="status" aria-live="polite"></p>
+
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <button type="button" onclick="copyOrder()" class="flex-1 px-5 py-3 rounded-2xl bg-pastel-yellow hover:bg-pastel-gold text-earth-dark font-bold text-sm border-2 border-earth-caramel shadow-sm transition-all">
+                                    <i class="fa-regular fa-copy mr-1.5"></i> คัดลอกข้อความไปสั่งที่ร้าน
+                                </button>
+                                <button type="button" onclick="resetBuilder()" class="px-5 py-3 rounded-2xl bg-cream-light hover:bg-white text-earth-brown font-semibold text-sm border border-cream-dark transition-all">ล้างค่า</button>
+                            </div>
+                            <p class="mt-4 text-xs text-earth-brown leading-relaxed">
+                                <i class="fa-solid fa-circle-info mr-1"></i> เว็บไซต์นี้ไม่ได้ส่งออเดอร์ให้ร้าน ราคาจริงขึ้นอยู่กับหน้าร้าน
+                            </p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: FEEDBACK PAGE ==================== -->
+        <section id="page-feedback" class="page-section page-transition hidden">
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-8">
+                <div class="bg-cream rounded-3xl border border-cream-dark p-6 sm:p-10 shadow-sm relative overflow-hidden">
+                    <div class="absolute -bottom-12 -left-12 w-52 h-52 bg-earth-caramel/10 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10 max-w-2xl">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pastel-soft border border-pastel-gold text-earth-brown text-xs sm:text-sm font-semibold">
+                            <i class="fa-solid fa-comments"></i> Feedback & สูตรแนะนำ
+                        </span>
+                        <h1 class="mt-4 text-3xl sm:text-4xl font-bold text-earth-dark leading-tight">เสียงจากลูกค้า & สูตรโปรด</h1>
+                        <p class="mt-3 text-earth-brown text-base sm:text-lg leading-relaxed">
+                            เล่าให้เราฟังว่าเครปเป็นยังไงบ้าง หรือแชร์สูตรไส้ที่คุณชอบ เพื่อให้ลูกค้าคนอื่นได้ลองตามกัน
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+                    <!-- Form -->
+                    <div class="lg:col-span-5">
+                        <form id="feedback-form" class="lg:sticky lg:top-28 bg-cream-light rounded-3xl border border-cream-dark p-5 sm:p-6 shadow-sm space-y-5" novalidate>
+                            <h2 class="text-xl font-bold text-earth-dark flex items-center gap-2">
+                                <i class="fa-solid fa-pen-to-square text-earth-caramel"></i> ส่งความเห็นหรือสูตรของคุณ
+                            </h2>
+
+                            <div id="fb-notice" class="hidden px-4 py-3 rounded-2xl text-sm font-medium border" role="status"></div>
+
+                            <fieldset>
+                                <legend class="text-sm font-semibold text-earth-dark mb-2">ประเภท</legend>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="block cursor-pointer">
+                                        <input type="radio" name="kind" value="feedback" class="peer sr-only" checked>
+                                        <span class="block text-center px-3 py-3 rounded-2xl bg-cream border-2 border-cream-dark text-earth-brown font-semibold text-sm transition-all peer-checked:bg-pastel-yellow peer-checked:border-earth-caramel peer-checked:text-earth-dark peer-focus-visible:ring-2 peer-focus-visible:ring-earth-caramel">
+                                            <i class="fa-solid fa-comment-dots mr-1"></i> Feedback
+                                        </span>
+                                    </label>
+                                    <label class="block cursor-pointer">
+                                        <input type="radio" name="kind" value="recipe" class="peer sr-only">
+                                        <span class="block text-center px-3 py-3 rounded-2xl bg-cream border-2 border-cream-dark text-earth-brown font-semibold text-sm transition-all peer-checked:bg-pastel-yellow peer-checked:border-earth-caramel peer-checked:text-earth-dark peer-focus-visible:ring-2 peer-focus-visible:ring-earth-caramel">
+                                            <i class="fa-solid fa-lightbulb mr-1"></i> สูตรแนะนำ
+                                        </span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <div>
+                                <label for="fb-name" class="block text-sm font-semibold text-earth-dark mb-1.5">ชื่อ / ชื่อเล่น (ไม่บังคับ)</label>
+                                <input type="text" id="fb-name" maxlength="40" placeholder="เช่น น้องมิน"
+                                       class="w-full px-4 py-3 rounded-2xl bg-white border border-cream-dark text-earth-dark placeholder-earth-olive focus:outline-none focus:ring-2 focus:ring-earth-caramel focus:border-earth-caramel">
+                            </div>
+
+                            <fieldset>
+                                <legend class="text-sm font-semibold text-earth-dark mb-1.5">ให้คะแนน (ไม่บังคับ)</legend>
+                                <div class="star-rating">
+                                    <input type="radio" name="rating" id="r5" value="5" class="sr-only"><label for="r5" title="5 ดาว"><i class="fa-solid fa-star"></i></label>
+                                    <input type="radio" name="rating" id="r4" value="4" class="sr-only"><label for="r4" title="4 ดาว"><i class="fa-solid fa-star"></i></label>
+                                    <input type="radio" name="rating" id="r3" value="3" class="sr-only"><label for="r3" title="3 ดาว"><i class="fa-solid fa-star"></i></label>
+                                    <input type="radio" name="rating" id="r2" value="2" class="sr-only"><label for="r2" title="2 ดาว"><i class="fa-solid fa-star"></i></label>
+                                    <input type="radio" name="rating" id="r1" value="1" class="sr-only"><label for="r1" title="1 ดาว"><i class="fa-solid fa-star"></i></label>
+                                </div>
+                            </fieldset>
+
+                            <div id="fb-fillings-wrap" class="hidden">
+                                <label for="fb-fillings" class="block text-sm font-semibold text-earth-dark mb-1.5">ไส้ที่แนะนำ</label>
+                                <input type="text" id="fb-fillings" maxlength="120" placeholder="เช่น ช็อกโกแลต + กล้วยหอม + วิปครีม"
+                                       class="w-full px-4 py-3 rounded-2xl bg-white border border-cream-dark text-earth-dark placeholder-earth-olive focus:outline-none focus:ring-2 focus:ring-earth-caramel focus:border-earth-caramel">
+                            </div>
+
+                            <div>
+                                <label for="fb-message" class="block text-sm font-semibold text-earth-dark mb-1.5">ข้อความ <span class="text-earth-caramel">*</span></label>
+                                <textarea id="fb-message" rows="4" maxlength="600" placeholder="เล่าให้เราฟังได้เลย..."
+                                          class="w-full px-4 py-3 rounded-2xl bg-white border border-cream-dark text-earth-dark placeholder-earth-olive focus:outline-none focus:ring-2 focus:ring-earth-caramel focus:border-earth-caramel"></textarea>
+                                <p class="mt-1 text-xs text-earth-brown text-right"><span id="fb-count">0</span>/600</p>
+                            </div>
+
+                            <button type="submit" class="w-full px-6 py-3.5 rounded-2xl bg-pastel-yellow hover:bg-pastel-gold text-earth-dark font-bold text-sm sm:text-base border-2 border-earth-caramel shadow-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>ส่งความเห็น</span>
+                            </button>
+                            <p class="text-xs text-earth-brown leading-relaxed">
+                                <i class="fa-solid fa-circle-info mr-1"></i> ความเห็นที่ส่งจะถูกเก็บไว้ในเบราว์เซอร์ของคุณเท่านั้น (ยังไม่มีระบบหลังบ้านส่งถึงร้าน)
+                            </p>
+                        </form>
+                    </div>
+
+                    <!-- Entries -->
+                    <div class="lg:col-span-7">
+                        <h2 class="text-2xl font-bold text-earth-dark mb-5 flex items-center gap-2">
+                            <i class="fa-solid fa-heart text-earth-caramel"></i> ความเห็นล่าสุด
+                        </h2>
+                        <div id="fb-list" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-earth-dark text-cream-light mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-pastel-yellow border-2 border-earth-caramel flex items-center justify-center">
+                        <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 18L32 56L52 18C44 12 20 12 12 18Z" fill="#F9D976" stroke="#6B4423" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M17 17C24 22 40 22 47 17" stroke="#8C5A32" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="28" cy="15" r="4" fill="#E57373"/>
+                            <circle cx="37" cy="16" r="3.5" fill="#FFFDF7"/>
+                            <path d="M23 30L39 36M26 40L36 44" stroke="#8C5A32" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-bold leading-none">Crepe Bobo</span>
+                        <span class="block text-xs text-cream-dark mt-1">เครปโบโบ้ • แป้งกรอบหอม ไส้แน่น</span>
+                    </div>
+                </div>
+                <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+                    <button onclick="switchPage('home')" class="text-cream-dark hover:text-pastel-yellow transition-colors">Home หน้าหลัก</button>
+                    <button onclick="switchPage('menu')" class="text-cream-dark hover:text-pastel-yellow transition-colors">Recommended Menu & Custom</button>
+                    <button onclick="switchPage('feedback')" class="text-cream-dark hover:text-pastel-yellow transition-colors">Feedback & สูตรแนะนำ</button>
+                </nav>
+            </div>
+            <div class="mt-8 pt-6 border-t border-earth-brown text-xs sm:text-sm text-cream-dark flex flex-col sm:flex-row sm:justify-between gap-2">
+                <p>&copy; 2026 Crepe Bobo (เครปโบโบ้) สงวนลิขสิทธิ์</p>
+                <p>เว็บไซต์นี้ยังไม่รับสั่งซื้อออนไลน์ แวะมาสั่งได้ที่หน้าร้าน</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* =====================================================
+           ข้อมูลเมนู (ตัวอย่าง: แก้ชื่อ ราคา อีโมจิ ได้ที่นี่)
+        ===================================================== */
+        const BASE_PRICE = 25;       // ราคาเครปพื้นฐาน (บาท)
+        const MAX_FILLINGS = 2;
+        const MAX_TOPPINGS = 3;
+
+        const RECOMMENDED = [
+            { name: 'สตรอว์เบอร์รีครีมสด', desc: 'แป้งกรอบหอม ไส้สตรอว์เบอร์รีสดและวิปครีมเบาๆ', price: 45, emoji: '🍓', badge: 'ขายดี' },
+            { name: 'ช็อกโกแลตกล้วยหอม', desc: 'ช็อกโกแลตเข้มข้นคู่กล้วยหอมหั่นสด', price: 40, emoji: '🍫', badge: '' },
+            { name: 'ชีสแฮมไข่', desc: 'ไส้คาวสไตล์เครปญี่ปุ่น ชีสยืดๆ แฮม และไข่', price: 50, emoji: '🧀', badge: 'แนะนำ' },
+            { name: 'ทูน่าสลัด', desc: 'ทูน่ามายองเนส ผักสดกรอบ อิ่มสบายท้อง', price: 50, emoji: '🥬', badge: '' },
+            { name: 'ชาไทยคัสตาร์ด', desc: 'ครีมคัสตาร์ดรสชาไทย หอมหวานกลมกล่อม', price: 45, emoji: '🧋', badge: 'ใหม่' },
+            { name: 'มะม่วงข้าวเหนียว', desc: 'ไส้มะม่วงสุกหวานคู่กะทิ โรยงาคั่ว', price: 55, emoji: '🥭', badge: '' }
+        ];
+
+        const FILLINGS = [
+            { name: 'ช็อกโกแลต', price: 10, emoji: '🍫' },
+            { name: 'สตรอว์เบอร์รี', price: 15, emoji: '🍓' },
+            { name: 'กล้วยหอม', price: 10, emoji: '🍌' },
+            { name: 'ชีส', price: 15, emoji: '🧀' },
+            { name: 'แฮม', price: 15, emoji: '🥓' },
+            { name: 'ไข่', price: 10, emoji: '🍳' },
+            { name: 'ทูน่า', price: 20, emoji: '🐟' },
+            { name: 'คัสตาร์ด', price: 15, emoji: '🍮' }
+        ];
+        const TOPPINGS = [
+            { name: 'วิปครีม', price: 5, emoji: '🍦' },
+            { name: 'ถั่วบด', price: 5, emoji: '🥜' },
+            { name: 'คอร์นเฟลก', price: 5, emoji: '🌽' },
+            { name: 'มาร์ชเมลโลว์', price: 5, emoji: '☁️' },
+            { name: 'ช็อกโกแลตชิป', price: 5, emoji: '🍪' }
+        ];
+        const SAUCES = [
+            { name: 'ซอสช็อกโกแลต', price: 0, emoji: '🍫' },
+            { name: 'ซอสคาราเมล', price: 0, emoji: '🍯' },
+            { name: 'น้ำผึ้ง', price: 0, emoji: '🐝' },
+            { name: 'มายองเนส', price: 0, emoji: '🥚' },
+            { name: 'ซอสมะเขือเทศ', price: 0, emoji: '🍅' }
+        ];
+
+        const SAMPLE_FEEDBACK = [
+            { name: 'น้องมิน', kind: 'recipe', rating: 5, message: 'ชอบสูตรนี้มาก หวานกำลังดี กินเป็นของหวานหลังเลิกเรียนได้เลย', fillings: 'ช็อกโกแลต + กล้วยหอม + วิปครีม', date: '2026-12-01' },
+            { name: 'พี่ต้น', kind: 'feedback', rating: 5, message: 'แป้งกรอบหอมมาก ไส้แน่นจริง อยากให้มีเมนูไส้คาวเพิ่มอีกนะ', fillings: '', date: '2026-11-28' },
+            { name: 'แพรว', kind: 'recipe', rating: 4, message: 'ลองชีส + แฮม + ไข่ แล้วราดมายองเนส อิ่มมาก เหมาะเป็นมื้อเที่ยง', fillings: 'ชีส + แฮม + ไข่', date: '2026-11-20' }
+        ];
+
+        /* =====================================================
+           Helpers
+        ===================================================== */
+        function esc(s) {
+            return String(s).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+        function fmt(n) { return (Math.round(n * 100) / 100).toLocaleString('th-TH'); }
+
+        /* =====================================================
+           Navigation: switchPage + mobile menu
+        ===================================================== */
+        const PAGES = ['home', 'menu', 'feedback'];
+        const NAV_ACTIVE = ['bg-pastel-yellow', 'text-earth-dark', 'shadow-sm'];
+        const NAV_INACTIVE = ['text-earth-brown', 'hover:bg-cream-light'];
+        const MOB_ACTIVE = ['bg-pastel-yellow', 'text-earth-dark'];
+        const MOB_INACTIVE = ['text-earth-brown', 'hover:bg-cream'];
+
+        function switchPage(page, skipHash) {
+            if (PAGES.indexOf(page) === -1) { page = 'home'; }
+
+            PAGES.forEach(function (p) {
+                const section = document.getElementById('page-' + p);
+                const desk = document.getElementById('nav-' + p);
+                const mob = document.getElementById('mob-nav-' + p);
+                const on = (p === page);
+
+                section.classList.toggle('hidden', !on);
+                if (on) {
+                    // เล่นแอนิเมชัน fade-in ใหม่ทุกครั้งที่เปลี่ยนหน้า
+                    section.classList.remove('page-transition');
+                    void section.offsetWidth;
+                    section.classList.add('page-transition');
+                }
+
+                NAV_ACTIVE.concat(NAV_INACTIVE).forEach(function (c) { desk.classList.remove(c); });
+                (on ? NAV_ACTIVE : NAV_INACTIVE).forEach(function (c) { desk.classList.add(c); });
+
+                MOB_ACTIVE.concat(MOB_INACTIVE).forEach(function (c) { mob.classList.remove(c); });
+                (on ? MOB_ACTIVE : MOB_INACTIVE).forEach(function (c) { mob.classList.add(c); });
+
+                if (on) { desk.setAttribute('aria-current', 'page'); } else { desk.removeAttribute('aria-current'); }
+            });
+
+            if (!skipHash) {
+                try { history.pushState(null, '', '#' + page); } catch (e) { /* เปิดจากไฟล์บางเบราว์เซอร์อาจไม่อนุญาต */ }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            const open = menu.classList.toggle('hidden') === false;
+            icon.classList.toggle('fa-bars', !open);
+            icon.classList.toggle('fa-xmark', open);
+        }
+
+        window.addEventListener('popstate', function () {
+            const target = (location.hash || '#home').slice(1);
+            // ลิงก์ลัดภายในหน้า (#recommended, #custom-crepe) ไม่ใช่การเปลี่ยนหน้า
+            if (PAGES.indexOf(target) !== -1) { switchPage(target, true); }
+        });
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= 768) {
+                document.getElementById('mobile-menu').classList.add('hidden');
+                const icon = document.getElementById('mobile-menu-icon');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            }
+        });
+
+        /* =====================================================
+           เมนูแนะนำ (การ์ด)
+        ===================================================== */
+        function menuCard(item) {
+            return '' +
+            '<article class="group bg-cream-light rounded-3xl border border-cream-dark shadow-sm overflow-hidden hover:-translate-y-1 hover:shadow-md transition-all">' +
+                '<div class="relative aspect-[4/3] bg-pastel-soft flex items-center justify-center overflow-hidden">' +
+                    '<span class="text-6xl sm:text-7xl group-hover:scale-110 transition-transform duration-300" aria-hidden="true">' + esc(item.emoji) + '</span>' +
+                    (item.badge ? '<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-pastel-yellow border border-earth-caramel text-xs font-bold text-earth-dark shadow-sm">' + esc(item.badge) + '</span>' : '') +
+                '</div>' +
+                '<div class="p-5">' +
+                    '<div class="flex items-start justify-between gap-3">' +
+                        '<h3 class="text-lg font-bold text-earth-dark leading-snug">' + esc(item.name) + '</h3>' +
+                        '<span class="shrink-0 px-3 py-1 rounded-full bg-pastel-soft border border-pastel-gold text-sm font-bold text-earth-brown">฿' + fmt(item.price) + '</span>' +
+                    '</div>' +
+                    '<p class="mt-2 text-sm sm:text-base text-earth-brown leading-relaxed">' + esc(item.desc) + '</p>' +
+                '</div>' +
+            '</article>';
+        }
+
+        function renderMenus() {
+            document.getElementById('home-menu-grid').innerHTML = RECOMMENDED.slice(0, 3).map(menuCard).join('');
+            document.getElementById('menu-grid').innerHTML = RECOMMENDED.map(menuCard).join('');
+        }
+
+        /* =====================================================
+           Custom Crepe builder
+        ===================================================== */
+        const state = { fillings: [], toppings: [], sauce: null };
+        const CHIP_BASE = 'w-full flex flex-col items-center text-center gap-1 px-3 py-4 rounded-2xl border-2 text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-earth-caramel ';
+        const CHIP_OFF = 'bg-cream border-cream-dark text-earth-brown hover:bg-pastel-soft';
+        const CHIP_ON = 'bg-pastel-yellow border-earth-caramel text-earth-dark';
+        let hintTimer = null;
+
+        function showHint(text) {
+            const el = document.getElementById('cb-hint');
+            el.textContent = text;
+            clearTimeout(hintTimer);
+            hintTimer = setTimeout(function () { el.textContent = ''; }, 3500);
+        }
+
+        function chipHTML(group, index, item, selected) {
+            const priceText = item.price > 0 ? '+' + fmt(item.price) + ' ฿' : 'ฟรี';
+            return '<button type="button" data-group="' + group + '" data-index="' + index + '" aria-pressed="' + selected + '" class="' + CHIP_BASE + (selected ? CHIP_ON : CHIP_OFF) + '">' +
+                '<span class="text-2xl" aria-hidden="true">' + esc(item.emoji) + '</span>' +
+                '<span>' + esc(item.name) + '</span>' +
+                '<span class="text-xs font-medium text-earth-caramel">' + priceText + '</span>' +
+            '</button>';
+        }
+
+        function renderOptions() {
+            document.getElementById('opt-fillings').innerHTML = FILLINGS.map(function (it, i) {
+                return chipHTML('fillings', i, it, state.fillings.indexOf(i) !== -1);
+            }).join('');
+            document.getElementById('opt-toppings').innerHTML = TOPPINGS.map(function (it, i) {
+                return chipHTML('toppings', i, it, state.toppings.indexOf(i) !== -1);
+            }).join('');
+
+            const none = { name: 'ไม่ใส่ซอส', price: 0, emoji: '🚫' };
+            let html = '<button type="button" data-group="sauce" data-index="-1" aria-pressed="' + (state.sauce === null) + '" class="' + CHIP_BASE + (state.sauce === null ? CHIP_ON : CHIP_OFF) + '">' +
+                '<span class="text-2xl" aria-hidden="true">' + none.emoji + '</span><span>' + none.name + '</span><span class="text-xs">&nbsp;</span></button>';
+            html += SAUCES.map(function (it, i) { return chipHTML('sauce', i, it, state.sauce === i); }).join('');
+            document.getElementById('opt-sauces').innerHTML = html;
+        }
+
+        function selectedItems() {
+            return {
+                fillings: state.fillings.map(function (i) { return FILLINGS[i]; }),
+                toppings: state.toppings.map(function (i) { return TOPPINGS[i]; }),
+                sauce: state.sauce === null ? [] : [SAUCES[state.sauce]]
+            };
+        }
+
+        function renderSummary() {
+            const sel = selectedItems();
+            const list = document.getElementById('cb-summary');
+            let total = BASE_PRICE;
+            let html = '';
+
+            function rows(items, tag) {
+                items.forEach(function (it) {
+                    total += it.price;
+                    html += '<li class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-cream-light border border-cream-dark">' +
+                        '<span class="font-semibold">' + esc(it.emoji) + ' ' + esc(it.name) + ' <span class="ml-1 text-xs font-medium text-earth-caramel">' + tag + '</span></span>' +
+                        '<span class="shrink-0 text-xs font-semibold text-earth-brown">' + (it.price > 0 ? '+' + fmt(it.price) + ' ฿' : 'ฟรี') + '</span></li>';
+                });
+            }
+            rows(sel.fillings, 'ไส้');
+            rows(sel.toppings, 'ท็อปปิ้ง');
+            rows(sel.sauce, 'ซอส');
+
+            list.innerHTML = html;
+            document.getElementById('cb-empty').classList.toggle('hidden', html !== '');
+            document.getElementById('cb-total').textContent = fmt(total);
+            document.getElementById('cb-base').textContent = fmt(BASE_PRICE);
+            return total;
+        }
+
+        function refreshBuilder() { renderOptions(); renderSummary(); }
+
+        document.addEventListener('click', function (e) {
+            const btn = e.target.closest('button[data-group]');
+            if (!btn) { return; }
+            const group = btn.getAttribute('data-group');
+            const index = parseInt(btn.getAttribute('data-index'), 10);
+
+            if (group === 'sauce') {
+                state.sauce = (index === -1) ? null : index;
+            } else {
+                const arr = state[group];
+                const max = (group === 'fillings') ? MAX_FILLINGS : MAX_TOPPINGS;
+                const pos = arr.indexOf(index);
+                if (pos !== -1) {
+                    arr.splice(pos, 1);
+                } else if (arr.length >= max) {
+                    showHint('เลือก' + (group === 'fillings' ? 'ไส้' : 'ท็อปปิ้ง') + 'ได้สูงสุด ' + max + ' อย่าง');
+                    return;
+                } else {
+                    arr.push(index);
+                }
+            }
+            refreshBuilder();
+        });
+
+        function orderText() {
+            const sel = selectedItems();
+            const names = function (a) { return a.map(function (i) { return i.name; }).join(', '); };
+            return [
+                'เครปของฉัน (Crepe Bobo)',
+                'ไส้: ' + (sel.fillings.length ? names(sel.fillings) : 'ไม่ระบุ'),
+                'ท็อปปิ้ง: ' + (sel.toppings.length ? names(sel.toppings) : 'ไม่เอา'),
+                'ซอส: ' + (sel.sauce.length ? names(sel.sauce) : 'ไม่เอา'),
+                'ราคาโดยประมาณ: ' + document.getElementById('cb-total').textContent + ' บาท'
+            ].join('\n');
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.top = '-1000px';
+            document.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            return ok;
+        }
+
+        function copyOrder() {
+            if (!state.fillings.length && !state.toppings.length && state.sauce === null) {
+                showHint('เลือกไส้อย่างน้อย 1 อย่างก่อนนะ');
+                return;
+            }
+            const text = orderText();
+            const done = function (ok) {
+                showHint(ok ? 'คัดลอกแล้ว! เอาไปบอกพนักงานที่หน้าร้านได้เลย' : 'คัดลอกไม่สำเร็จ ลองจดไว้เองนะ');
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+            } else {
+                done(fallbackCopy(text));
+            }
+        }
+
+        function resetBuilder() {
+            state.fillings = [];
+            state.toppings = [];
+            state.sauce = null;
+            refreshBuilder();
+            showHint('ล้างค่าแล้ว');
+        }
+
+        /* =====================================================
+           Feedback (เก็บใน localStorage ของเบราว์เซอร์)
+        ===================================================== */
+        const STORE_KEY = 'crepeBoboFeedback';
+
+        function loadSaved() {
+            try {
+                const raw = localStorage.getItem(STORE_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) { return []; }
+        }
+        function saveAll(arr) {
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); return true; } catch (e) { return false; }
+        }
+
+        function feedbackCard(f) {
+            const recipe = f.kind === 'recipe';
+            const initial = Array.from(f.name || '?')[0];
+            let stars = '';
+            if (f.rating) {
+                stars = '<div class="mt-3 text-pastel-gold text-sm" role="img" aria-label="' + f.rating + ' จาก 5 ดาว">';
+                for (let s = 1; s <= 5; s++) {
+                    stars += '<i class="fa-solid fa-star' + (s <= f.rating ? '' : ' opacity-25') + '" aria-hidden="true"></i> ';
+                }
+                stars += '</div>';
+            }
+            return '' +
+            '<article class="bg-cream-light rounded-3xl border border-cream-dark p-5 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all flex flex-col">' +
+                '<div class="flex items-center gap-3">' +
+                    '<span class="w-11 h-11 shrink-0 rounded-full bg-pastel-yellow border-2 border-earth-caramel flex items-center justify-center font-bold text-earth-dark" aria-hidden="true">' + esc(initial) + '</span>' +
+                    '<div class="min-w-0"><h3 class="font-bold text-earth-dark truncate">' + esc(f.name) + '</h3>' +
+                    '<p class="text-xs text-earth-caramel">' + esc(f.date) + '</p></div>' +
+                    '<span class="ml-auto shrink-0 px-2.5 py-1 rounded-full text-xs font-bold border ' + (recipe ? 'bg-pastel-soft border-pastel-gold text-earth-brown' : 'bg-cream border-cream-dark text-earth-olive') + '">' + (recipe ? 'สูตรแนะนำ' : 'Feedback') + '</span>' +
+                '</div>' +
+                stars +
+                '<p class="mt-3 text-sm sm:text-base text-earth-brown leading-relaxed flex-grow" style="white-space:pre-line">' + esc(f.message) + '</p>' +
+                (recipe && f.fillings ? '<div class="mt-4 px-3.5 py-2.5 rounded-2xl bg-pastel-soft border border-pastel-gold text-sm font-semibold text-earth-dark"><i class="fa-solid fa-utensils mr-1.5 text-earth-caramel"></i>' + esc(f.fillings) + '</div>' : '') +
+            '</article>';
+        }
+
+        function renderFeedback() {
+            const all = loadSaved().concat(SAMPLE_FEEDBACK);
+            document.getElementById('fb-list').innerHTML = all.map(feedbackCard).join('');
+        }
+
+        function fbNotice(ok, text) {
+            const el = document.getElementById('fb-notice');
+            el.className = 'px-4 py-3 rounded-2xl text-sm font-medium border ' + (ok ? 'bg-pastel-soft border-pastel-gold text-earth-dark' : 'bg-red-50 border-red-200 text-red-800');
+            el.textContent = text;
+        }
+
+        function initFeedbackForm() {
+            const form = document.getElementById('feedback-form');
+            const msg = document.getElementById('fb-message');
+            const wrap = document.getElementById('fb-fillings-wrap');
+
+            form.querySelectorAll('input[name="kind"]').forEach(function (r) {
+                r.addEventListener('change', function () {
+                    wrap.classList.toggle('hidden', form.querySelector('input[name="kind"]:checked').value !== 'recipe');
+                });
+            });
+            msg.addEventListener('input', function () {
+                document.getElementById('fb-count').textContent = msg.value.length;
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const message = msg.value.trim();
+                if (message.length < 5) {
+                    fbNotice(false, 'กรุณาพิมพ์ข้อความอย่างน้อย 5 ตัวอักษร');
+                    msg.focus();
+                    return;
+                }
+                const kind = form.querySelector('input[name="kind"]:checked').value;
+                const ratingEl = form.querySelector('input[name="rating"]:checked');
+                const entry = {
+                    name: document.getElementById('fb-name').value.trim().slice(0, 40) || 'ลูกค้านิรนาม',
+                    kind: kind,
+                    rating: ratingEl ? parseInt(ratingEl.value, 10) : 0,
+                    message: message.slice(0, 600),
+                    fillings: kind === 'recipe' ? document.getElementById('fb-fillings').value.trim().slice(0, 120) : '',
+                    date: new Date().toISOString().slice(0, 10)
+                };
+
+                const saved = loadSaved();
+                saved.unshift(entry);
+                const ok = saveAll(saved.slice(0, 50));
+
+                form.reset();
+                wrap.classList.add('hidden');
+                document.getElementById('fb-count').textContent = '0';
+                renderFeedback();
+                fbNotice(true, ok ? 'ขอบคุณสำหรับความเห็น! บันทึกไว้ในเบราว์เซอร์ของคุณแล้ว' : 'แสดงความเห็นแล้ว แต่เบราว์เซอร์ไม่อนุญาตให้บันทึกถาวร');
+            });
+        }
+
+        /* =====================================================
+           Init
+        ===================================================== */
+        renderMenus();
+        refreshBuilder();
+        renderFeedback();
+        initFeedbackForm();
+        switchPage((location.hash || '#home').slice(1), true);
+        window.scrollTo(0, 0);
+    </script>
+</body>
+</html>
