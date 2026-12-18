@@ -264,7 +264,7 @@
         }
 
         function chipHTML(group, index, item, selected) {
-            const priceText = group === 'fillings' ? ('+' + item.price + ' ฿') : (item.price > 0 ? '+' + fmt(item.price) + ' ฿' : 'ซอส: โปรดสอบถามร้าน');
+            const priceText = group === 'base' ? fmt(item.price) + ' ฿' : (group === 'fillings' ? '+' + fmt(item.price) + ' ฿' : 'ซอส: โปรดสอบถามร้าน');
             return '<button type="button" data-group="' + group + '" data-index="' + index + '" aria-pressed="' + selected + '" class="' + CHIP_BASE + (selected ? CHIP_ON : CHIP_OFF) + '">' +
                 '<span class="text-2xl" aria-hidden="true">' + esc(item.emoji) + '</span>' +
                 '<span>' + esc(item.name) + '</span>' +
@@ -273,6 +273,7 @@
         }
 
         function renderOptions() {
+            document.getElementById('opt-bases').innerHTML = BASES.map(function(it, i) { return chipHTML('base', i, it, state.base === i); }).join('');
             document.getElementById('opt-fillings').innerHTML = FILLINGS.map(function (it, i) {
                 return chipHTML('fillings', i, it, state.fillings.indexOf(i) !== -1);
             }).join('');
@@ -350,8 +351,8 @@
             const names = function (a) { return a.map(function (i) { return i.name; }).join(', '); };
             return [
                 'เครปของฉัน (Crepe Bobo)',
-                'ไส้: ' + (sel.fillings.length ? names(sel.fillings) : 'ไม่ระบุ'),
-                'ท็อปปิ้ง: ' + (sel.toppings.length ? names(sel.toppings) : 'ไม่เอา'),
+                'ชนิดแป้ง: ' + BASES[state.base].name,
+                'ไส้และท็อปปิ้ง: ' + (sel.fillings.length ? names(sel.fillings) : 'ไม่ระบุ'),
                 'ซอส: ' + (sel.sauce.length ? names(sel.sauce) : 'ไม่เอา'),
                 'ราคาโดยประมาณ (ยังไม่รวมค่าซอส): ' + document.getElementById('cb-total').textContent + ' บาท'
             ].join('\n');
@@ -387,6 +388,7 @@
         }
 
         function resetBuilder() {
+            state.base = 0;
             state.fillings = [];
             state.toppings = [];
             state.sauce = null;
